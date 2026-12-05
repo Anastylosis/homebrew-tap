@@ -17,28 +17,28 @@ class Fss < Formula
   # line `brew test` compares against 64. On Linux the amd64 URL scans
   # correctly, which makes `brew audit` call the line redundant there — the
   # tap's CI runs audit with --except=version for exactly this reason.
-  version "1.35.1"
+  version "1.36.0"
   license "GPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/Anastylosis/FSS/releases/download/v1.35.1/fss-v1.35.1-darwin-arm64.tar.gz"
-      sha256 "fec551d20eceb5c26af10ab5137a22118985a185d87ee0c143df0b7adccb4e0b"
+      url "https://github.com/Anastylosis/FSS/releases/download/v1.36.0/fss-v1.36.0-darwin-arm64.tar.gz"
+      sha256 "a2a424a108b058cafc2931a1373739fd727d45cae41bb61a7d62b5d91f536e4e"
     end
     on_intel do
-      url "https://github.com/Anastylosis/FSS/releases/download/v1.35.1/fss-v1.35.1-darwin-amd64.tar.gz"
-      sha256 "fff0027d2167de77798eb75fa057386c0e6b287372bb201f27de5036e221b74e"
+      url "https://github.com/Anastylosis/FSS/releases/download/v1.36.0/fss-v1.36.0-darwin-amd64.tar.gz"
+      sha256 "eb47eac4dd5daf6f469edb583204f1c15302474da8ecdf28f3e5eaf310e2fdf9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Anastylosis/FSS/releases/download/v1.35.1/fss-v1.35.1-linux-arm64.tar.gz"
-      sha256 "c9df837f5e349d1a5bef8145e77e8bd68b135b18d317e5b641274ad570e3173a"
+      url "https://github.com/Anastylosis/FSS/releases/download/v1.36.0/fss-v1.36.0-linux-arm64.tar.gz"
+      sha256 "d88044108739552d509c19f306e26b1a3be8c95ace4e0caac157e24c0fd453b7"
     end
     on_intel do
-      url "https://github.com/Anastylosis/FSS/releases/download/v1.35.1/fss-v1.35.1-linux-amd64.tar.gz"
-      sha256 "44e9e817265fc5fc77e2de5503118070dd720158c6558409dfc5dedb686508f8"
+      url "https://github.com/Anastylosis/FSS/releases/download/v1.36.0/fss-v1.36.0-linux-amd64.tar.gz"
+      sha256 "59c8a3fc597d245f102e0aa6029231bfc38b3ba123ef50475a124152ad4fdc20"
     end
   end
 
