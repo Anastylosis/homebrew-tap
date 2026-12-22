@@ -19,28 +19,28 @@ class Spolia < Formula
   # 64. On Linux the amd64 URL scans correctly, which makes `brew audit` call
   # the line redundant there — the tap's CI runs audit with --except=version
   # for exactly this reason.
-  version "0.5.0"
+  version "0.6.0"
   license "GPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/Anastylosis/Spolia/releases/download/v0.5.0/spolia-v0.5.0-darwin-arm64.tar.gz"
-      sha256 "56ed36fa54ca9b90cd9a2d7effdac1392821e652baa98b4191887a0d5e24d180"
+      url "https://github.com/Anastylosis/Spolia/releases/download/v0.6.0/spolia-v0.6.0-darwin-arm64.tar.gz"
+      sha256 "8176392039208cadbbbf12b639bbea11512b6a0366b9d033ff5430ddd67ffecb"
     end
     on_intel do
-      url "https://github.com/Anastylosis/Spolia/releases/download/v0.5.0/spolia-v0.5.0-darwin-amd64.tar.gz"
-      sha256 "96f08b432da230c7194ca056d1cdc485c31a8d57fb38834921802760414c0171"
+      url "https://github.com/Anastylosis/Spolia/releases/download/v0.6.0/spolia-v0.6.0-darwin-amd64.tar.gz"
+      sha256 "f4fc3e2e3c095b643fbbd1f22ed826ff2821c03804cf130ea52c93602dc272ea"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Anastylosis/Spolia/releases/download/v0.5.0/spolia-v0.5.0-linux-arm64.tar.gz"
-      sha256 "b50622f23dea6fadcb95c1ed3881758ef008f96e2bf4975bba99bc47a2a295a8"
+      url "https://github.com/Anastylosis/Spolia/releases/download/v0.6.0/spolia-v0.6.0-linux-arm64.tar.gz"
+      sha256 "b822f2d9c01e72d06d3446399f5c44f843954a06c85710c9f0eb88b255e7a108"
     end
     on_intel do
-      url "https://github.com/Anastylosis/Spolia/releases/download/v0.5.0/spolia-v0.5.0-linux-amd64.tar.gz"
-      sha256 "a30b76019a95b8402a87cf9d458bc94f32a214e7fe9f2642cef5909354d9593e"
+      url "https://github.com/Anastylosis/Spolia/releases/download/v0.6.0/spolia-v0.6.0-linux-amd64.tar.gz"
+      sha256 "1b7c3376ee9fac53260122a042501043927bb85b40269910ffc69a1a1f3d333f"
     end
   end
 
