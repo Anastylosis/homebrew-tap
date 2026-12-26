@@ -19,28 +19,28 @@ class Custodian < Formula
   # 64. On Linux the amd64 URL scans correctly, which makes `brew audit` call
   # the line redundant there — the tap's CI runs audit with --except=version
   # for exactly this reason.
-  version "1.0.0"
+  version "1.1.0"
   license "GPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/Anastylosis/Custodian/releases/download/v1.0.0/custodian-v1.0.0-darwin-arm64.tar.gz"
-      sha256 "e9feafd297f1be3ededcd857a5725d6c523e73f456f22212db51251f7533282f"
+      url "https://github.com/Anastylosis/Custodian/releases/download/v1.1.0/custodian-v1.1.0-darwin-arm64.tar.gz"
+      sha256 "c00e25b97186e0fb9fd2d99fac1d9cdad4874dfc23ae47d7dcb5a4c9ec3f0c37"
     end
     on_intel do
-      url "https://github.com/Anastylosis/Custodian/releases/download/v1.0.0/custodian-v1.0.0-darwin-amd64.tar.gz"
-      sha256 "12174cf0449675ff3abc25d821e430f81677ef033709debe4c5d0bee3c571977"
+      url "https://github.com/Anastylosis/Custodian/releases/download/v1.1.0/custodian-v1.1.0-darwin-amd64.tar.gz"
+      sha256 "46e85a7458275ba3dea5e762247c5087ebd0eac55b7b9337593ef0ad4476a421"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Anastylosis/Custodian/releases/download/v1.0.0/custodian-v1.0.0-linux-arm64.tar.gz"
-      sha256 "833677785ebf7eef6a40283f400e7dd91b9beb49216704f971ef9b64d37b27af"
+      url "https://github.com/Anastylosis/Custodian/releases/download/v1.1.0/custodian-v1.1.0-linux-arm64.tar.gz"
+      sha256 "807fa69b7541e0b2c52f6ff15248c8016fe9269c2e49aa457d0d8c0b2a358f96"
     end
     on_intel do
-      url "https://github.com/Anastylosis/Custodian/releases/download/v1.0.0/custodian-v1.0.0-linux-amd64.tar.gz"
-      sha256 "e3fedbbe7780ffdfb5b298c5aa2d33cb4a6e5ebee4969b54d00babc1a53dfb3a"
+      url "https://github.com/Anastylosis/Custodian/releases/download/v1.1.0/custodian-v1.1.0-linux-amd64.tar.gz"
+      sha256 "08c71a9db961c4d118c21cb363d7c501e7dc222d4cbb2a4a57587a50fae540a9"
     end
   end
 
