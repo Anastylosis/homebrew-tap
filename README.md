@@ -11,4 +11,7 @@ project repo, not the formula here, or the next release will overwrite it.
 
 | Formula | Project |
 |---------|---------|
+| `custodian` | [Custodian](https://github.com/Anastylosis/Custodian) — finds duplicate videos in a Stash or Cove library and keeps the best copy |
 | `fss` | [FSS](https://github.com/Anastylosis/FSS) — scrapes scenes and metadata from a studio URL |
+| `moandrop` | [MoanDrop](https://github.com/Anastylosis/MoanDrop) — finds and shares subtitles for your videos by fingerprint |
+| `spolia` | [Spolia](https://github.com/Anastylosis/Spolia) — downloads whole albums from file hosts and archives creator pages |
