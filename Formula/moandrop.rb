@@ -15,28 +15,28 @@ class Moandrop < Formula
   homepage "https://github.com/Anastylosis/MoanDrop"
   # Explicit on purpose: Homebrew's URL scan misreads the arch suffix as the
   # version on macOS (see the fss formula for the full story).
-  version "0.6.0"
+  version "0.7.0"
   license "GPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/Anastylosis/MoanDrop/releases/download/v0.6.0/moandrop-v0.6.0-darwin-arm64.tar.gz"
-      sha256 "a9961ef78ca1a5f201ec84502519f7a1a13d682b6c4bda0b7ad0f39c42115089"
+      url "https://github.com/Anastylosis/MoanDrop/releases/download/v0.7.0/moandrop-v0.7.0-darwin-arm64.tar.gz"
+      sha256 "7263b481391194532e328a280c79ae02461d00d67c366bf1e3b8c3ed8cabe43f"
     end
     on_intel do
-      url "https://github.com/Anastylosis/MoanDrop/releases/download/v0.6.0/moandrop-v0.6.0-darwin-amd64.tar.gz"
-      sha256 "74f81d8a0e02030036c73d04a7778b2e242becda0dba31ac4a8d186647d0f2fb"
+      url "https://github.com/Anastylosis/MoanDrop/releases/download/v0.7.0/moandrop-v0.7.0-darwin-amd64.tar.gz"
+      sha256 "1efad80be8fbcc8963035d460be53bfebaff359f20c6bb60465ea25aede5dcb6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Anastylosis/MoanDrop/releases/download/v0.6.0/moandrop-v0.6.0-linux-arm64.tar.gz"
-      sha256 "1ada11b0561d5685b304cf98ba552c097eae60479fd1b1b67a0bec8de6ec81df"
+      url "https://github.com/Anastylosis/MoanDrop/releases/download/v0.7.0/moandrop-v0.7.0-linux-arm64.tar.gz"
+      sha256 "aa47dc880fdefd526c57e70b5b9245140e393c91f8ef57214f943ac53523ec2c"
     end
     on_intel do
-      url "https://github.com/Anastylosis/MoanDrop/releases/download/v0.6.0/moandrop-v0.6.0-linux-amd64.tar.gz"
-      sha256 "961eb16d56c14c753ea76e55bb0b6e41d57c891c921cebee5ebe33131de1f518"
+      url "https://github.com/Anastylosis/MoanDrop/releases/download/v0.7.0/moandrop-v0.7.0-linux-amd64.tar.gz"
+      sha256 "dae32f834546b5f35e88faaa39e085d6a470f51e9cc80f722c825b73371239aa"
     end
   end
 
