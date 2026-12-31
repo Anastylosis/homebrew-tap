@@ -11,7 +11,8 @@ brew install anastylosis/tap/fss
 
 The files in `Formula/` are generated. When a project publishes a release, its workflow
 fills in the project's own template, `packaging/homebrew/<name>.rb`, with the version and
-the checksums from that release's `SHA256SUMS`, and commits the result here.
+the checksums from that release's `SHA256SUMS`, and commits the result here. `Casks/` works the
+same way, for macOS apps.
 
 **So do not fix a formula here.** The next release overwrites it. Change the template in
 the project's repository; the fix arrives with its next release. If installs are broken

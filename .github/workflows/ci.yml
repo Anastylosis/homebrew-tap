@@ -8,9 +8,9 @@ name: CI
 on:
   push:
     branches: [master]
-    paths: ['Formula/**', '.github/workflows/ci.yml']
+    paths: ['Formula/**', 'Casks/**', '.github/workflows/ci.yml']
   pull_request:
-    paths: ['Formula/**', '.github/workflows/ci.yml']
+    paths: ['Formula/**', 'Casks/**', '.github/workflows/ci.yml']
   # Formulae point at release assets, so they can rot without anything here
   # changing — a deleted release or a retagged version breaks install for
   # everyone. Catch that on a schedule rather than from a bug report.
@@ -91,4 +91,16 @@ jobs:
           for f in ${{ steps.list.outputs.names }}; do
             brew install --formula --verbose "anastylosis/tap/${f}"
             brew test "anastylosis/tap/${f}"
+          done
+
+      # Casks are macOS apps. Installing one also installs the formula it needs.
+      - name: Audit and install casks
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          for f in Casks/*.rb; do
+            [ -e "$f" ] || { echo "No casks yet."; exit 0; }
+            name="anastylosis/tap/$(basename "$f" .rb)"
+            brew audit --cask --online "$name"
+            brew install --cask --verbose "$name"
           done
