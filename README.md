@@ -26,3 +26,8 @@ The Scoop manifests in `bucket/` work the same way, from `packaging/scoop/<name>
 | `fss` | [FSS](https://github.com/Anastylosis/FSS) — scrapes scenes and metadata from a studio URL |
 | `moandrop` | [MoanDrop](https://github.com/Anastylosis/MoanDrop) — finds and shares subtitles for your videos by fingerprint |
 | `spolia` | [Spolia](https://github.com/Anastylosis/Spolia) — downloads whole albums from file hosts and archives creator pages |
+
+## License
+
+MIT, see [LICENSE](LICENSE). It covers this repository; the programs have their own
+licences, named in each formula and manifest.
