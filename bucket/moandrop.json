@@ -1,0 +1,29 @@
+{
+    "version": "0.7.0",
+    "description": "Find and share subtitles for your videos by fingerprint, not filename",
+    "homepage": "https://github.com/Anastylosis/MoanDrop",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Anastylosis/MoanDrop/releases/download/v0.7.0/moandrop-v0.7.0-windows-amd64.zip",
+            "hash": "3b86a94b90cbe8f255c476ade8d609c8010ce9071c34deb9486161efdad90587"
+        }
+    },
+    "bin": "moandrop.exe",
+    "shortcuts": [
+        [
+            "moandrop.exe",
+            "MoanDrop"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Anastylosis/MoanDrop"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Anastylosis/MoanDrop/releases/download/v$version/moandrop-v$version-windows-amd64.zip"
+            }
+        }
+    }
+}

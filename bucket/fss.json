@@ -1,0 +1,23 @@
+{
+    "version": "1.37.0",
+    "description": "Scrapes all scenes and metadata from a studio URL",
+    "homepage": "https://github.com/Anastylosis/FSS",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Anastylosis/FSS/releases/download/v1.37.0/fss-v1.37.0-windows-amd64.zip",
+            "hash": "83d90a443e9b93d6db734a9e3782449fc7bbf7466ea036b4b672c05131dfa289"
+        }
+    },
+    "bin": "fss.exe",
+    "checkver": {
+        "github": "https://github.com/Anastylosis/FSS"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Anastylosis/FSS/releases/download/v$version/fss-v$version-windows-amd64.zip"
+            }
+        }
+    }
+}

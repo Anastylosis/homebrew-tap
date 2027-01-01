@@ -1,0 +1,23 @@
+{
+    "version": "0.7.0",
+    "description": "Downloads whole albums from file hosts and archives creator pages, with resume",
+    "homepage": "https://github.com/Anastylosis/Spolia",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Anastylosis/Spolia/releases/download/v0.7.0/spolia-v0.7.0-windows-amd64.zip",
+            "hash": "43d2811d6024ab6074d1cfe9da24118ca143eaf3f56a38f7eab383be79b261d9"
+        }
+    },
+    "bin": "spolia.exe",
+    "checkver": {
+        "github": "https://github.com/Anastylosis/Spolia"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Anastylosis/Spolia/releases/download/v$version/spolia-v$version-windows-amd64.zip"
+            }
+        }
+    }
+}

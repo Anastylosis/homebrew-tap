@@ -1,0 +1,68 @@
+name: Scoop
+
+# Installs every manifest in bucket/ on Windows, the way a user would.
+on:
+  push:
+    branches: [master]
+    paths: ['bucket/**', '.github/workflows/scoop.yml']
+  pull_request:
+    paths: ['bucket/**', '.github/workflows/scoop.yml']
+  # Manifests point at release files, which can disappear without a change here.
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scoop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  manifests:
+    name: windows-latest
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          $commit = 'e983215f03f87e63e341337fe106fb5fc9c35bd1'
+          Invoke-WebRequest "https://raw.githubusercontent.com/ScoopInstaller/Install/$commit/install.ps1" -OutFile "$env:RUNNER_TEMP\install.ps1"
+          & "$env:RUNNER_TEMP\install.ps1" -RunAsAdmin
+          "$env:USERPROFILE\scoop\shims" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+      - name: Add this checkout as a bucket
+        shell: pwsh
+        run: |
+          git config --global --add safe.directory '*'
+          scoop bucket add anastylosis ("file:///" + $env:GITHUB_WORKSPACE.Replace('\', '/'))
+          if (-not (Test-Path "$env:USERPROFILE\scoop\buckets\anastylosis\bucket")) { throw 'the bucket was not added' }
+
+      # Scoop can fail and still exit with 0, so each program has to answer
+      # with the version its manifest names.
+      - name: Install, run and remove each program
+        shell: pwsh
+        run: |
+          $failed = @()
+          foreach ($file in Get-ChildItem bucket\*.json) {
+            $name = $file.BaseName
+            $manifest = Get-Content $file -Raw | ConvertFrom-Json
+            try {
+              scoop install "anastylosis/$name"
+              if (-not (Test-Path "$env:USERPROFILE\scoop\shims\$name.exe")) { throw 'no shim' }
+              # Not through the shim: MoanDrop is a window program, and its
+              # shim does not pass the output on.
+              $out = & (Join-Path (scoop prefix $name) $manifest.bin) --version | Out-String
+              if (-not $out.Contains($manifest.version)) { throw "expected $($manifest.version), got: $out" }
+              Write-Host "ok: $($out.Trim())"
+              scoop uninstall $name
+            } catch {
+              Write-Host "::error file=bucket/$($file.Name)::${name}: $_"
+              $failed += $name
+            }
+          }
+          if ($failed) { exit 1 }
