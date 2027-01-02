@@ -1,0 +1,23 @@
+{
+    "version": "0.1.0",
+    "description": "Moves the curated part of a Stash or Cove library to another one",
+    "homepage": "https://github.com/Anastylosis/Apograph",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Anastylosis/Apograph/releases/download/v0.1.0/apograph-v0.1.0-windows-amd64.zip",
+            "hash": "820cc1aabf83eea488826dbc120e41eb78d640b929a7aa74fdf82ff82a29a8c2"
+        }
+    },
+    "bin": "apograph.exe",
+    "checkver": {
+        "github": "https://github.com/Anastylosis/Apograph"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Anastylosis/Apograph/releases/download/v$version/apograph-v$version-windows-amd64.zip"
+            }
+        }
+    }
+}
